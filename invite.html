@@ -5,38 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Sipmates — let's drink water together</title>
 <meta name="description" content="Open this link on your iPhone to become friends in Sipmates, a water tracker.">
 <meta property="og:title" content="Let's drink water together 💧">
 <meta property="og:description" content="Open on your iPhone to become friends in Sipmates.">
-<meta property="og:image" content="https://katseliak-lab.github.io/water-time/invite.png">
+<meta property="og:image" content="https://sipmates.app/invite.png">
 <meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-  :root{--bg:#eef6fd;--card:#fff;--ink:#0d2438;--ink2:#42627e;--brand:#0369a1;--on:#fff;--line:#dcebf8}
-  @media (prefers-color-scheme:dark){:root{--bg:#081420;--card:#0f2233;--ink:#eaf4fd;--ink2:#a6c1d6;--brand:#7dd3fc;--on:#06263a;--line:#1e3548}}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;min-height:100dvh;display:flex;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  main{width:100%;max-width:430px;margin:auto;padding:24px 16px}
-  .card{background:var(--card);border-radius:26px;padding:28px 22px;border:1px solid var(--line);text-align:center}
-  img{width:104px;height:104px;border-radius:24px}
-  h1{font-size:26px;line-height:1.2;margin:16px 0 18px;text-wrap:balance}
-  ol{list-style:none;margin:0;padding:0;text-align:left}
-  li{margin-top:14px;color:var(--ink2);font-size:15px}
-  li b{display:block;margin-bottom:6px;color:var(--ink)}
-  .btn{display:block;padding:15px;border-radius:16px;font-weight:700;text-align:center;text-decoration:none;border:2px solid var(--brand);color:var(--brand)}
-  .btn.main{background:var(--brand);color:var(--on)}
+  :root{--page:var(--red)}
+  body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+  main{width:100%;max-width:440px;margin:auto;padding:8px 16px 32px}
+  .hero{font-size:clamp(32px,9vw,42px);margin:4px 0 22px}
+  .hero span{white-space:nowrap}
+  .card{text-align:center;margin-top:56px}
+  .card img{width:96px;height:96px;border-radius:24px;margin-top:-76px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  ol{list-style:none;margin:6px 0 0;padding:0;text-align:left}
+  li{margin-top:16px;color:var(--ink2);font-size:15px}
+  li b{display:block;margin-bottom:8px;color:var(--ink);font-weight:800}
+  .btn{display:flex;width:100%}
+  .btn.main{background:var(--red);color:#fff}
   .note{margin:18px 0 0;color:var(--ink2);font-size:14px}
-  [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<header class="top"><span class="brand"><img src="/assets/img/icon.png" alt="">Sipmates</span></header>
 <main>
+  <h1 class="hero" id="title"></h1>
   <div class="card">
     <img src="invite.png" alt="">
-    <h1 data-t="title"></h1>
     <ol id="steps">
-      <li><b data-t="s1"></b><a class="btn" href="https://apps.apple.com/app/id6835518046" data-t="get"></a></li>
+      <li><b data-t="s1"></b><a class="btn store" href="https://apps.apple.com/app/id6835518046" data-t="get"></a></li>
       <li><b data-t="s2"></b><a class="btn main" id="open" data-t="open"></a></li>
     </ol>
     <p class="note" data-t="note"></p>
@@ -47,17 +47,19 @@
   var id = (/^#([A-Za-z0-9]{20,64})$/.exec(location.hash) || [])[1];
   var uk = (navigator.language || "").slice(0, 2) === "uk";
   var T = uk ? {
-    title: "Друг запрошує тебе пити воду разом", s1: "1. Ще немає Sipmates?", get: "Завантажити з App Store",
+    title: "Друг кличе|тебе пити воду", s1: "1. Ще немає Sipmates?", get: "Завантажити з App Store",
     s2: "2. Уже встановлено?", open: "Додати друга в Sipmates",
     note: "Після встановлення повернись на цю сторінку й натисни другу кнопку. Sipmates працює на iPhone.",
     bad: "У посиланні немає запрошення. Попроси друга надіслати його ще раз."
   } : {
-    title: "A friend invites you to drink water together", s1: "1. New to Sipmates?", get: "Get it on the App Store",
+    title: "Your friend|invites you", s1: "1. New to Sipmates?", get: "Get it on the App Store",
     s2: "2. Already installed?", open: "Add your friend in Sipmates",
     note: "After installing, come back to this page and tap the second button. Sipmates works on iPhone.",
     bad: "There's no invitation in this link. Ask your friend to send it again."
   };
   document.documentElement.lang = uk ? "uk" : "en";
+  var tt = T.title.split("|"), h = document.getElementById("title");
+  h.textContent = tt[0]; h.appendChild(document.createElement("br")); var sp = document.createElement("span"); sp.textContent = tt[1]; h.appendChild(sp);
   document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = T[e.dataset.t]; });
   if (id) document.getElementById("open").href = "sipmates://invite/" + id;
   else { document.getElementById("open").parentNode.hidden = true; document.querySelector(".note").textContent = T.bad; }
