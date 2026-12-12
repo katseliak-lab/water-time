@@ -46,22 +46,25 @@
       <li><b>Hydration records:</b> time, volume and drink type, daily goal.</li>
       <li><b>Goal calculation data (optional):</b> weight, sex, activity level, climate.</li>
       <li><b>Settings:</b> chosen character and colour, theme, language, reminders, serving size.</li>
-      <li><b>Friends:</b> your friends list, sent and received invitations, block list.</li>
+      <li><b>Friends:</b> your friends list, sent and received invitations, cheers (who cheered whom and when), block list.</li>
+      <li><b>Notifications from friends (optional):</b> your phone's push address from Apple, so we can tell you about invitations and cheers when the app is closed. It is removed when you switch these notifications off, sign out or delete the account.</li>
       <li><b>Reports:</b> if you report a user — the reason and your comment.</li>
+      <li><b>Anonymous usage stats (iPhone app, can be switched off in Settings → Privacy):</b> which features are used (for example “a glass was added”, “onboarding finished”, “an invitation was shared”), app and iOS version, language, and a random number created on your phone so we can tell how many people come back. It is not your account, name or email, and it is hashed before it leaves the phone. Water amounts, health and goal data, and friends are never included.</li>
     </ul>
-    <p>We do <b>not</b> collect location, contacts or advertising identifiers, and we use no analytics or ads. Your data is not sold or shared with advertisers.</p>
+    <p>We do <b>not</b> collect location, contacts or advertising identifiers, do not track you across apps or websites, and show no ads. Your data is not sold or shared with advertisers.</p>
 
     <h2>Why</h2>
     <ul>
       <li>to show your progress and sync it across your devices;</li>
       <li>to calculate a recommended daily goal;</li>
       <li>to let friends see each other's progress;</li>
-      <li>to review reports and keep the community safe.</li>
+      <li>to review reports and keep the community safe;</li>
+      <li>to understand which features help and fix problems (anonymous stats).</li>
     </ul>
 
     <h2>What others can see</h2>
     <ul>
-      <li><b>Friends</b> (people whose invitation you accepted, or whom you invited) see your name, character, colour, daily goal and today's progress.</li>
+      <li><b>Friends</b> (people whose invitation you accepted, or whom you invited) see your name, character, colour, daily goal, today's progress and how many days this week you reached your goal.</li>
       <li>Friends do <b>not</b> see your weight, sex, past history or email.</li>
       <li>So that you can be invited, another registered user can check whether an email address they already know is registered.</li>
     </ul>
@@ -69,6 +72,8 @@
     <h2>Where data is stored</h2>
     <p>Data is stored in Google Firebase (Authentication and Cloud Firestore), a Google service that processes it on our behalf. Servers may be located outside your country. A copy of your data is also kept on your device so the app works offline.</p>
     <p>The app loads fonts from Google Fonts; in doing so Google receives your device's IP address.</p>
+    <p><b>Apple Health</b> (only if you switch it on in Settings): Sipmates writes each drink to Water in Health and reads your latest weight to suggest it in the goal calculator. Data from Health is not sent to our servers or anywhere else; the weight is saved to your account only if you set your goal with it, the same as a weight you type yourself. Health data is never used for advertising or stats.</p>
+    <p>Anonymous usage stats are processed by TelemetryDeck (TelemetryDeck GmbH, Germany), a privacy-focused analytics service in the EU. It receives only the anonymous events described above.</p>
     <p>Reminders are scheduled on the device itself and do not pass through our servers.</p>
     <p>The home screen widget keeps today's progress and a sign-in token (so it can add a glass for you) on your device only — in the app's shared storage and the iOS Keychain. Signing out removes them.</p>
     <p>If you sign in with Apple or Google, that company confirms your identity under its own privacy policy.</p>
@@ -104,22 +109,25 @@
       <li><b>Записи про воду:</b> час, об'єм і тип напою, денна норма.</li>
       <li><b>Дані для розрахунку норми (за бажанням):</b> вага, стать, рівень активності, клімат.</li>
       <li><b>Налаштування:</b> обраний персонаж і колір, тема, мова, нагадування, об'єм «за раз».</li>
-      <li><b>Друзі:</b> список друзів, надіслані й отримані запрошення, список заблокованих.</li>
+      <li><b>Друзі:</b> список друзів, надіслані й отримані запрошення, підбадьорення (хто кого й коли), список заблокованих.</li>
+      <li><b>Сповіщення від друзів (за бажанням):</b> адреса твого телефона для push від Apple, щоб повідомляти про запрошення й підбадьорення, коли застосунок закритий. Вона видаляється, коли ти вимикаєш ці сповіщення, виходиш з акаунта або видаляєш його.</li>
       <li><b>Скарги:</b> якщо ти скаржишся на користувача — причина й твій коментар.</li>
+      <li><b>Анонімна статистика (застосунок для iPhone, вимикається в «Налаштування → Приватність»):</b> якими функціями користуються (наприклад, «додано склянку», «онбординг завершено», «надіслано запрошення»), версія застосунку та iOS, мова і випадкове число, створене на телефоні, щоб бачити, скільки людей повертається. Це не твій акаунт, ім'я чи email, і перед відправленням число хешується. Кількість води, дані про здоров'я й норму, друзі ніколи не надсилаються.</li>
     </ul>
-    <p>Ми <b>не збираємо</b> геолокацію, контакти, рекламні ідентифікатори й не використовуємо аналітику чи рекламу. Дані не продаються й не передаються рекламодавцям.</p>
+    <p>Ми <b>не збираємо</b> геолокацію, контакти, рекламні ідентифікатори, не стежимо за тобою в інших застосунках і на сайтах і не показуємо рекламу. Дані не продаються й не передаються рекламодавцям.</p>
 
     <h2>Навіщо</h2>
     <ul>
       <li>щоб показувати твій прогрес і синхронізувати його між пристроями;</li>
       <li>щоб розрахувати рекомендовану денну норму;</li>
       <li>щоб друзі могли бачити прогрес одне одного;</li>
-      <li>щоб розглядати скарги й підтримувати безпечне спілкування.</li>
+      <li>щоб розглядати скарги й підтримувати безпечне спілкування;</li>
+      <li>щоб розуміти, які функції корисні, і виправляти проблеми (анонімна статистика).</li>
     </ul>
 
     <h2>Що бачать інші</h2>
     <ul>
-      <li><b>Друзі</b> (ті, чиє запрошення ти прийняв, або кому надіслав своє) бачать твоє ім'я, персонажа, колір, денну норму й прогрес за сьогодні.</li>
+      <li><b>Друзі</b> (ті, чиє запрошення ти прийняв, або кому надіслав своє) бачать твоє ім'я, персонажа, колір, денну норму, прогрес за сьогодні й кількість днів цього тижня з виконаною нормою.</li>
       <li>Вагу, стать, історію за попередні дні та email друзі <b>не бачать</b>.</li>
       <li>Щоб тебе можна було запросити в друзі, інший зареєстрований користувач може перевірити, чи зареєстрований email, який він уже знає.</li>
     </ul>
@@ -127,6 +135,8 @@
     <h2>Де зберігаються дані</h2>
     <p>Дані зберігаються в Google Firebase (Authentication і Cloud Firestore) — сервісі компанії Google, який обробляє їх за нашим дорученням. Сервери можуть бути за межами твоєї країни. Копія твоїх даних також зберігається на пристрої, щоб застосунок працював без інтернету.</p>
     <p>Застосунок завантажує шрифти із сервісу Google Fonts; при цьому Google отримує IP-адресу пристрою.</p>
+    <p><b>Apple «Здоров'я»</b> (лише якщо ти ввімкнеш це в Налаштуваннях): Sipmates записує кожен напій у «Воду» застосунку «Здоров'я» і читає останню вагу, щоб підставити її в калькулятор норми. Дані зі «Здоров'я» не надсилаються на наші сервери чи деінде; вага зберігається в акаунті, лише якщо ти встановиш з нею норму, так само як вага, введена вручну. Дані «Здоров'я» ніколи не використовуються для реклами чи статистики.</p>
+    <p>Анонімну статистику обробляє TelemetryDeck (TelemetryDeck GmbH, Німеччина) — сервіс аналітики в ЄС, орієнтований на приватність. Він отримує лише анонімні події, описані вище.</p>
     <p>Нагадування створюються на самому пристрої й не проходять через наші сервери.</p>
     <p>Віджет на екрані «Додому» зберігає прогрес за сьогодні й токен входу (щоб додавати склянку за тебе) лише на пристрої — у спільному сховищі застосунку та в Keychain iOS. Вихід з акаунта їх видаляє.</p>
     <p>Якщо ти входиш через Apple або Google, ця компанія підтверджує твою особу за власною політикою приватності.</p>
