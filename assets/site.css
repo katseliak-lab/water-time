@@ -1,0 +1,54 @@
+/* Sipmates site: the same look as the App Store screenshots v2
+   (bright flat colors, Unbounded headings, second line on a tilted white sticker). */
+@import url("fonts.css");
+:root{
+  --red:#FF485C; --blue:#13B6E4; --yellow:#FFC62E; --purple:#6C4DF6; --orange:#FF6B3D;
+  --ink:#16243A; --ink2:#4A5B73; --card:#fff; --line:rgba(22,36,58,.10); --link:#0b7fae;
+  --page:var(--blue);
+}
+@media (prefers-color-scheme:dark){
+  :root{--card:#121c2c; --ink:#EEF3FA; --ink2:#A9B6C8; --line:rgba(255,255,255,.10); --link:#6fd3f5}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:500 17px/1.6 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){body{background:color-mix(in srgb,var(--page) 55%,#0b0f16)}}
+img{max-width:100%}
+a{color:var(--link)}
+[hidden]{display:none!important}
+
+/* Top bar: icon + name on the left, language pills on the right */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1080px;margin:0 auto;padding:18px 20px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 20px Unbounded,sans-serif;letter-spacing:-.02em}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.lang{display:flex;gap:6px}
+.lang button{font:800 14px Nunito,sans-serif;padding:8px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.22);color:#fff;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+@media (prefers-color-scheme:dark){.lang button[aria-pressed="true"]{color:#16243A}}
+
+/* Heading with the sticker, as on the screenshots */
+.hero{margin:18px 0 26px;color:#fff;font:800 clamp(38px,8vw,64px)/1.1 Unbounded,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.hero span{display:inline-block;margin-top:10px;padding:4px 20px 10px;border-radius:20px;background:#fff;color:var(--page);transform:rotate(-2.5deg);transform-origin:left center}
+.hero.dark{color:#16243A}
+.hero.dark span{background:#16243A;color:var(--page)}
+
+/* Text pages (support, privacy) */
+.doc{max-width:760px;margin:0 auto;padding:0 16px 56px}
+.card{background:var(--card);border-radius:28px;padding:28px 24px;box-shadow:0 24px 60px -24px rgba(0,0,0,.35)}
+.card h1{display:none}
+.card h2{font:800 20px/1.3 Unbounded,sans-serif;letter-spacing:-.02em;margin:30px 0 8px}
+.card h2:first-child{margin-top:0}
+.card h3{font-size:17px;font-weight:800;margin:20px 0 2px}
+.card p,.card li{color:var(--ink2)}
+.card p{margin:4px 0 10px}
+.card strong,.card b{color:var(--ink)}
+.contact{font-size:20px;font-weight:800}
+.foot{max-width:760px;margin:0 auto;padding:0 20px 40px;display:flex;flex-wrap:wrap;gap:8px 18px;color:rgba(255,255,255,.85);font-weight:700;font-size:15px}
+.foot a{color:#fff}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:18px;font:800 17px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.store{background:#0B0F16;color:#fff}
+.btn.store svg{width:22px;height:22px;fill:currentColor}
+.btn.ghost{background:#fff;color:#16243A}
+.chip{display:inline-block;background:#fff;color:#16243A;font:800 22px Unbounded,sans-serif;padding:10px 20px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.22);white-space:nowrap}
